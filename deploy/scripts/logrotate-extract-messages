@@ -1,0 +1,14 @@
+/var/log/extract-messages/*.log {
+    daily
+    rotate 7
+    compress
+    delaycompress
+    notifempty
+    missingok
+    create 0640 bitcoin bitcoin
+    sharedscripts
+    postrotate
+        systemctl reload extract-messages > /dev/null 2>&1 || true
+    endscript
+}
+

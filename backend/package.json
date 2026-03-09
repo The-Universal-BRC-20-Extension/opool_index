@@ -1,0 +1,25 @@
+{
+  "name": "opool-op-return-api",
+  "version": "1.0.0",
+  "description": "OP_RETURN API backend for opool.space",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test-db": "node test-db-connection-postgres.js",
+    "test-quick": "node test-quick.js",
+    "import": "node import-postgres-to-mariadb.js",
+    "add-indexes": "node add-search-indexes.js",
+    "add-indexes-postgres": "node add-search-indexes-postgres.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "pg": "^8.11.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
+

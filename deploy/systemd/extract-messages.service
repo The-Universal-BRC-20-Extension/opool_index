@@ -1,0 +1,51 @@
+[Unit]
+Description=Bitcoin OP_RETURN Message Extraction Daemon
+Documentation=https://github.com/The-Universal-BRC-20-Extension/opool_index
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=bitcoin
+Group=bitcoin
+WorkingDirectory=/opt/opool_index
+Environment="PATH=/home/bitcoin/.local/bin:/usr/local/bin:/usr/bin:/bin"
+EnvironmentFile=/opt/opool_index/.env
+
+# Main command (NO HTTP SERVER - production server with many services)
+# Logs to /var/log/extract-messages/extract-messages.log AND stdout (journalctl)
+# NO PARALLEL PROCESSING by default (max_workers=1 = sequential) - must be tested before enabling
+ExecStart=/usr/local/bin/pipenv run python scripts/extract_daemon.py \
+    --poll-interval 60 \
+    --batch-size 1000 \
+    --checkpoint-interval 100 \
+    --max-workers 1 \
+    --skip-creator-address \
+    --log-file /var/log/extract-messages/extract-messages.log
+
+# Restart policy
+Restart=always
+RestartSec=10
+StartLimitInterval=300
+StartLimitBurst=5
+
+# Resource limits
+LimitNOFILE=65536
+MemoryMax=4G
+CPUQuota=200%
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/opool_index /var/log/extract-messages
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=extract-messages
+
+[Install]
+WantedBy=multi-user.target
+

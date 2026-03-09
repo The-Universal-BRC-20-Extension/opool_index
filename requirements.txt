@@ -1,0 +1,12 @@
+# Minimal dependencies for extract_messages.py
+sqlalchemy==2.0.41
+psycopg2-binary==2.9.10
+python-bitcoinrpc==1.0
+pydantic==2.11.7
+pydantic-settings==2.10.1
+pydantic-core==2.33.2
+structlog==25.4.0
+base58==2.1.1
+python-dotenv==1.1.1
+bech32==1.2.0
+

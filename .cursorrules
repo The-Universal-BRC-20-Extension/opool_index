@@ -1,0 +1,38 @@
+# Cursor Rules - Bitcoin OP_RETURN Indexer
+
+## Project Context
+
+Bitcoin OP_RETURN message extractor: analyzes transactions and extracts OP_RETURN data from the Bitcoin blockchain.
+
+**Tech stack:** Python 3.11+, SQLAlchemy 2.0, PostgreSQL, Bitcoin RPC
+
+## Security Rules
+
+1. **Input validation:** Always validate with Pydantic
+2. **SQL injection prevention:** Use SQLAlchemy ORM only; never raw SQL
+3. **Error handling:** Never expose internal error details
+4. **Atomic transactions:** All block operations must be atomic
+5. **Secrets:** Never hardcode secrets in code
+
+## Code Conventions
+
+- **Files:** snake_case (`message_extractor.py`)
+- **Classes:** PascalCase (`MessageExtractor`)
+- **Functions:** snake_case (`extract_messages`)
+- **Formatting:** Black (120 chars), isort, Flake8
+
+## Architecture
+
+- **Service layer:** Business logic in `src/services/`
+- **Models:** Data models in `src/models/`
+- **Config:** Pydantic Settings in `src/config.py`
+- **Dependency injection:** Pass DB sessions as parameters
+- **Batch processing:** Process blocks in batches for performance
+
+## Important
+
+- Read and understand existing code before modifying
+- Follow project patterns and conventions
+- Write tests for new functionality
+- Validate all user inputs
+- Use injected DB sessions (no singletons)

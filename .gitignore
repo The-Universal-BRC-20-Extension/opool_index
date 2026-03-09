@@ -1,0 +1,68 @@
+# Python
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Pipenv
+Pipfile.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+/var/log/extract-messages/
+
+# Checkpoints
+extract_messages_checkpoint.txt
+runestone_transformation_checkpoint.json
+
+# Status files
+/tmp/extract-messages-status.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Documentation build
+docs/_build/
+
+# Export/backup files
+cursor-agents-export/
+*.zip
+*.tar.gz
+
+# Data files
+*.csv
+*.csv.gz
+*.sql.gz
+
